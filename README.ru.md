@@ -6,7 +6,6 @@
 Достаточно быстро для сотни миллионов записей, достаточно просто, чтобы перетащить файл на
 веб-страницу, и устроено так, что ничего из конвертируемого не сохраняется.
 
-[![CI](https://github.com/aerofeev/sap-bin-parser/actions/workflows/ci.yml/badge.svg)](https://github.com/aerofeev/sap-bin-parser/actions/workflows/ci.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
 Когда вы выгружаете из SAP таблицу или результат запроса в двоичном виде, вы получаете
