@@ -1,7 +1,6 @@
 # Used only if this repository is mirrored to GitLab: builds the container
 # image and pushes it to the project's GitLab registry
-# (registry.gitlab.com/<group>/<project>). GitHub ignores this file; there,
-# .github/workflows/docker.yml publishes to ghcr.io.
+# (registry.gitlab.com/<group>/<project>). GitHub ignores this file.
 stages: [image]
 
 image:

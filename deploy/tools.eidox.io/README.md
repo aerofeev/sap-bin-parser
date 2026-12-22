@@ -36,9 +36,9 @@ The totals are saved to the `usage` volume every minute and when the container s
 they survive updates. `docker compose down -v` deletes them.
 
 To update, `docker compose pull && docker compose up -d`. Images are published to
-`ghcr.io/aerofeev/sap-bin-parser` for amd64 and arm64: `:main` on each merge, `:latest`
-and the version (`:0.1.0`) on each release. This instance follows `:main`, so a merge is
-live after the next pull. To run releases only, change the image to `:latest` or a
+`ghcr.io/aerofeev/sap-bin-parser` for amd64 and arm64: `:main`, `:latest`
+and the version (`:0.1.0`). They are pushed by hand, so a merge is not live until someone
+builds and pushes `:main`, which this instance follows, and pulls it here. To run releases only, change the image to `:latest` or a
 version.
 
 **Behind Cloudflare's proxy** the page works for exports of any size: it uploads in 8 MB

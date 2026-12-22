@@ -26,6 +26,8 @@ rules goes into both, with a case in `tests/test_cross_implementation.py`.
 
 ## Checks
 
+No pipeline runs these on a pull request: run them yourself and say in it what you ran.
+
 ```bash
 pip install -e '.[dev]'
 ruff check src tests scripts && ruff format --check src tests scripts
@@ -42,11 +44,9 @@ cd rust/web/tests && npm install && npm test  # the page in Chromium
 ## Releasing
 
 Bump the version in `rust/Cargo.toml` and `src/sap_bin_parser/__init__.py`, add a
-`CHANGELOG.md` entry, and push a tag `vX.Y.Z`. The release workflow builds the apps for
-Windows, macOS and Linux and publishes them with the Python wheel and `sap-bin.pyz` as a
-GitHub release, the image goes to GHCR, and the Python package to PyPI once that is on.
+`CHANGELOG.md` entry, and push a tag `vX.Y.Z`. The tag publishes nothing by itself: build the
+apps for Windows, macOS and Linux, the Python wheel, `sap-bin.pyz` and the container image by
+hand, then publish them as a GitHub release and to GHCR. The workflows that used to do this are
+in history (`git show f2019ca1:.github/workflows/release.yml`, and `docker.yml`).
 
-Publishing to PyPI is off until the maintainer sets it up once: add a trusted publisher on
-PyPI for this repository (workflow `release.yml`, environment `pypi`), create the `pypi`
-environment under Settings, Environments, and set the repository variable `PYPI_PUBLISH` to
-`true` under Settings, Secrets and variables, Actions.
+The package is not on PyPI.

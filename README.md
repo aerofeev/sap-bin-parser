@@ -6,7 +6,6 @@ English · [Русский](https://github.com/aerofeev/sap-bin-parser/blob/main
 for a hundred million records, simple enough to drop a file on a web page, and built so
 that nothing you convert is ever stored.
 
-[![CI](https://github.com/aerofeev/sap-bin-parser/actions/workflows/ci.yml/badge.svg)](https://github.com/aerofeev/sap-bin-parser/actions/workflows/ci.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
 When you download a table or query result out of SAP as a binary export, you get a zip of

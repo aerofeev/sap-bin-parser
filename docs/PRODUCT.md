@@ -44,8 +44,8 @@ local headers front to back, never seeking), decoded in bounded memory, and stre
 as the response. There is no temporary file anywhere in the code path, logs never see
 names or contents, and the only per-request state is a set of counters.
 
-Claims about privacy are cheap, so this one is tested: CI runs the server under `strace`
-and fails on any file opened for writing, and the container runs with a read-only root
+Claims about privacy are cheap, so this one can be tested: `scripts/prove-stores-nothing.sh`
+runs the server under `strace` and fails on any file opened for writing, and the container runs with a read-only root
 file system. The strongest answer, for companies that will not upload ledger data
 anywhere, is the local app, which is the same page served from their own machine.
 
