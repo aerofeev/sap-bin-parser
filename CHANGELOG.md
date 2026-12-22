@@ -12,8 +12,8 @@ web service and a library.
 - **The app.** `sap-bin` with no arguments opens the page in your browser, served from
   your own machine. There are downloads for Windows, macOS and Linux.
 - **The web service**, `sap-bin serve`, which stores nothing: uploads stream through the
-  converter and straight back, with no temporary files and no content in the logs. CI
-  checks this by tracing the server's file system calls.
+  converter and straight back, with no temporary files and no content in the logs.
+  `scripts/prove-stores-nothing.sh` checks this by tracing the server's file system calls.
 - **Conversion in the browser.** Where the browser allows it, the page converts the export
   itself, with the same engine compiled to WebAssembly, and uploads nothing: about 635,000
   records a second in Chromium, unaffected by a slow or flaky connection. Elsewhere it
