@@ -6,9 +6,10 @@
  *
  *   cd rust/web && npm install && npm run build:css
  *
- * CI fails if the committed app.css is out of date. Components the scripts
- * create (buttons, alerts, stat tiles, tables) keep short semantic class
- * names, defined below with @apply; layout in the markup uses utilities.
+ * and commit the result: nothing checks for you that app.css is up to date.
+ * Components the scripts create (buttons, alerts, stat tiles, tables) keep
+ * short semantic class names, defined below with @apply; layout in the markup
+ * uses utilities.
  */
 @import "tailwindcss" source(none);
 @source "../index.html";

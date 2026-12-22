@@ -84,7 +84,9 @@ A wrong record size produces output that looks right and is not. The engine refu
 invalid sign nibbles and broken UTF-16 are errors, the web service reports them as a
 clear error before any download starts, and a failure mid-stream aborts the download so a
 truncated file is never mistaken for a complete one. The Python and Rust implementations
-are held to byte-identical output in CI on exports built to hit every awkward corner.
+are held to byte-identical CSV and value-identical Parquet on exports built to hit every
+awkward corner. `tests/test_cross_implementation.py` checks it, and is run by hand with the
+other checks in [CONTRIBUTING.md](../CONTRIBUTING.md#checks).
 
 ### Convert where the data is
 
@@ -105,7 +107,8 @@ the name: the word is heavily taken and tells a search engine nothing about SAP 
 
 ## Launch plan
 
-1. Tag `v0.1.0`: the release workflow publishes the apps, the PyPI package and the image.
+1. Publish `v0.1.0`: the apps, the Python package and the image. Done; a later release is
+   built and published by hand ([CONTRIBUTING.md](../CONTRIBUTING.md#releasing)).
 2. Put the public instance up at `tools.eidox.io/sap-bin-parser`
    (`deploy/tools.eidox.io/`); the README already links to it.
 3. One long-form post: "What is inside a SAP binary export, and why record 2 is shifted by

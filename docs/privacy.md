@@ -64,14 +64,19 @@ serves no statistics.
 
 ## Checked, not just claimed
 
-- CI runs the server under `strace` and fails if it opens any file for writing during
-  conversions: [`scripts/prove-stores-nothing.sh`](../scripts/prove-stores-nothing.sh).
-  It runs a second time with statistics saved to a file. That file must be the only one
-  written, and it must hold totals and nothing else.
-- The Docker image is tested with a read-only root file system.
+The checks are run by hand, not by a service on every change, and you can run them yourself.
+
+- [`scripts/prove-stores-nothing.sh`](../scripts/prove-stores-nothing.sh) runs the server
+  under `strace`, puts three conversions and an inspection through it, and fails if it
+  opened any file for writing, or created, renamed or deleted one. It then does the same
+  with statistics saved to a file. That file must be the only one written, and it must
+  hold totals and nothing else. It needs Linux and `strace`.
+- The container needs no writable file system: the commands in [Docker](docker.md) start
+  it with a read-only root file system.
 - The source is open. The page's scripts have no build step: what is in `rust/web/` is
   exactly what your browser runs. Only the stylesheet is compiled, from Tailwind CSS in
-  `rust/web/styles/`, and CI checks that the committed result matches its source.
+  `rust/web/styles/`. To check that the committed result matches its source, build it
+  again (`npm install && npm run build:css` in `rust/web`) and compare.
 
 ## The strongest guarantee
 

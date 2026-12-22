@@ -10,7 +10,8 @@
 //! The crate is the engine behind three front doors that share every option:
 //! the `sap-bin` command line, the local app (`sap-bin app`), and the web
 //! service (`sap-bin serve`). The Python package in the same repository is the
-//! reference implementation; the two are held to identical output in CI.
+//! reference implementation; `tests/test_cross_implementation.py` holds the
+//! two to identical output, and is run by hand.
 
 pub mod archive;
 pub mod convert;

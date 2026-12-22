@@ -21,7 +21,7 @@ Then open <http://localhost:8080/>. The container needs no writable file system.
 |---|---|
 | `latest` | the newest release |
 | `0.1.0`, `0.1` | a release |
-| `main` | the newest merge to `main` |
+| `main` | a build of the `main` branch, pushed by hand, so it can be behind the branch |
 
 ## Settings
 
